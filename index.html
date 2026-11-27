@@ -1,29 +1,32 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<title>Livrany - Compare Preços de Livros em Sebos e Lojas Online</title>
-<meta name="description" content="Compare preços de livros novos e usados em sites selecionados como Estante Virtual, Amazon Brasil, Mercado Livre, Enjoei, Sebo Menos Telas e Google Shopping.">
-<meta name="robots" content="index, follow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#1b2559">
+
+<title>Livrany: Compare Preços de Livros em Sebos e Lojas Online</title>
+<meta name="description" content="Compare preços de livros novos e usados na Estante Virtual, Amazon Brasil, Mercado Livre, Enjoei, Sebo Menos Telas e Google Shopping. Grátis e sem cadastro.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="author" content="André Guerreiro">
 <link rel="canonical" href="https://livrany.pages.dev/">
-<link rel="icon" type="image/png" href="logo.png">
+<link rel="icon" type="image/png" sizes="192x192" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
 
 <!-- Open Graph / Social -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Livrany">
-<meta property="og:title" content="Livrany - Compare Preços de Livros em Sites Selecionados">
-<meta property="og:description" content="Encontre os melhores preços de livros em sebos e lojas online selecionadas em poucos cliques.">
+<meta property="og:title" content="Livrany: Compare Preços de Livros em Sebos e Lojas Online">
+<meta property="og:description" content="Encontre os melhores preços de livros novos e usados em sebos e lojas online selecionadas, em poucos cliques.">
 <meta property="og:url" content="https://livrany.pages.dev/">
 <meta property="og:image" content="https://livrany.pages.dev/logo.png">
 <meta property="og:image:alt" content="Logotipo do Livrany">
 
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Livrany - Compare Preços de Livros">
-<meta name="twitter:description" content="Pesquise preços de livros em lojas e sebos online selecionados.">
+<meta name="twitter:title" content="Livrany: Compare Preços de Livros">
+<meta name="twitter:description" content="Pesquise preços de livros novos e usados em lojas e sebos online selecionados.">
 <meta name="twitter:image" content="https://livrany.pages.dev/logo.png">
 
 <!-- Structured Data (JSON-LD) -->
@@ -35,18 +38,58 @@
       "@type": "WebSite",
       "@id": "https://livrany.pages.dev/#website",
       "name": "Livrany",
+      "alternateName": "Livrany - Comparador de Preços de Livros",
       "url": "https://livrany.pages.dev/",
-      "description": "Pesquise preços de livros em sites selecionados.",
+      "description": "Comparador de preços de livros novos e usados em sebos e lojas online.",
       "inLanguage": "pt-BR"
     },
     {
       "@type": "WebApplication",
+      "@id": "https://livrany.pages.dev/#app",
       "name": "Livrany",
       "url": "https://livrany.pages.dev/",
+      "description": "Ferramenta gratuita para pesquisar e comparar preços de livros em Estante Virtual, Amazon Brasil, Mercado Livre, Enjoei, Sebo Menos Telas e Google Shopping.",
       "applicationCategory": "ShoppingApplication",
-      "operatingSystem": "Any",
+      "operatingSystem": "Qualquer (navegador web)",
+      "browserRequirements": "Requer JavaScript",
       "inLanguage": "pt-BR",
-      "isAccessibleForFree": true
+      "isAccessibleForFree": true,
+      "image": "https://livrany.pages.dev/logo.png",
+      "isPartOf": { "@id": "https://livrany.pages.dev/#website" },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Como comparar preços de livros no Livrany?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Digite o título, o autor ou o ISBN, escolha o site e clique em Buscar. A pesquisa abre em uma nova aba, já com o termo preenchido, e você pode repetir o processo em outros sites para comparar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Em quais sites o Livrany pesquisa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sebo Menos Telas, Estante Virtual, Amazon Brasil, Mercado Livre, Enjoei e Google Shopping, com ofertas de livros novos, usados e seminovos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O Livrany vende livros?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. O Livrany é gratuito e apenas abre a busca no site escolhido. Preços, estoque e compra são de responsabilidade de cada loja."
+          }
+        }
+      ]
     }
   ]
 }
@@ -129,6 +172,15 @@ header h1 {
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.02em;
+}
+
+header h1 .h1-sub {
+  display: block;
+  margin-top: 6px;
+  font-size: clamp(1rem, 2.6vw, 1.25rem);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--hero-muted);
 }
 
 header p {
@@ -269,7 +321,7 @@ legend {
 
 .btn-ghost:hover { color: var(--text); }
 
-/* SEO context block */
+/* FAQ */
 .info-section {
   max-width: 760px;
   margin: 36px auto 0;
@@ -285,9 +337,14 @@ legend {
   margin-bottom: 8px;
 }
 
-.info-section p + p {
-  margin-top: 10px;
+.info-section h3 {
+  margin-top: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
 }
+
+.info-section h3 + p { margin-top: 4px; }
 
 /* Footer */
 .rodape {
@@ -322,9 +379,9 @@ legend {
 <body>
 <header>
   <div class="hero-inner">
-    <img src="logo.png" alt="Livrany" width="112" height="112">
+    <img src="logo.png" alt="Logotipo do Livrany" width="112" height="112" fetchpriority="high">
     <div>
-      <h1>Livrany</h1>
+      <h1>Livrany <span class="h1-sub">Compare preços de livros</span></h1>
       <p>Encontre os melhores preços de livros em sites selecionados.</p>
     </div>
   </div>
@@ -332,7 +389,7 @@ legend {
 
 <main>
   <div class="search-card">
-    <form name="searchform" onsubmit="return dosearch();">
+    <form name="searchform" role="search" onsubmit="return dosearch();">
       <label class="field-label" for="searchterms">Título ou autor</label>
       <div class="search-row">
         <input type="search" id="searchterms" name="searchterms" placeholder="Ex.: Dom Casmurro, Machado de Assis" autofocus autocomplete="off">
@@ -358,10 +415,17 @@ legend {
     </form>
   </div>
 
-  <section class="info-section" aria-labelledby="sobre-livrany">
-    <h2 id="sobre-livrany">Como pesquisar preços de livros no Livrany</h2>
-    <p>Digite o título do livro, nome do autor ou ISBN e escolha a plataforma desejada para abrir a busca diretamente no site escolhido.</p>
-    <p>Você pode alternar entre sebos e marketplaces como Sebo Menos Telas, Estante Virtual, Amazon Brasil, Mercado Livre, Enjoei e Google Shopping para comparar ofertas de livros novos, usados e seminovos.</p>
+  <section class="info-section" aria-labelledby="faq">
+    <h2 id="faq">Perguntas frequentes</h2>
+
+    <h3>Como comparar preços de livros no Livrany?</h3>
+    <p>Digite o título, o autor ou o ISBN, escolha o site e clique em Buscar. A pesquisa abre em uma nova aba, já com o termo preenchido, e você pode repetir o processo em outros sites para comparar.</p>
+
+    <h3>Em quais sites o Livrany pesquisa?</h3>
+    <p>Sebo Menos Telas, Estante Virtual, Amazon Brasil, Mercado Livre, Enjoei e Google Shopping, com ofertas de livros novos, usados e seminovos.</p>
+
+    <h3>O Livrany vende livros?</h3>
+    <p>Não. O Livrany é gratuito e apenas abre a busca no site escolhido. Preços, estoque e compra são de responsabilidade de cada loja.</p>
   </section>
 </main>
 
